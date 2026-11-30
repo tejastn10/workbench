@@ -3,6 +3,7 @@
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
+// Paper / ink switch: a circle whose pixel glyph turns over when the theme flips
 export function ThemeToggle() {
 	const { resolvedTheme, setTheme } = useTheme();
 	const [mounted, setMounted] = useState(false);
@@ -15,50 +16,32 @@ export function ThemeToggle() {
 		<button
 			type="button"
 			aria-label={
-				!mounted ? "Toggle theme" : isDark ? "Switch to light theme" : "Switch to dark theme"
+				!mounted
+					? "Toggle theme"
+					: isDark
+						? "Switch to paper (light) theme"
+						: "Switch to ink (dark) theme"
 			}
 			onClick={() => setTheme(isDark ? "light" : "dark")}
-			className="cursor-pointer border border-border p-1.5 text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+			className="circle group/theme size-10! overflow-hidden"
 		>
-			<span className="block dark:hidden">
-				<MoonIcon />
-			</span>
-			<span className="hidden dark:block">
-				<SunIcon />
-			</span>
+			<svg
+				key={isDark ? "moon" : "sun"}
+				viewBox="0 0 16 16"
+				width="15"
+				height="15"
+				aria-hidden="true"
+				className="animate-[theme-flip_0.45s_var(--ease-out-expo)] transition-transform duration-500 group-hover/theme:rotate-45"
+			>
+				{isDark ? (
+					<path fill="currentColor" d="M6 2h4v2H8v2H6v4h2v2h4v-2h2v2h-2v2H6v-2H4v-2H2V6h2V4h2z" />
+				) : (
+					<path
+						fill="currentColor"
+						d="M7 0h2v2H7zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"
+					/>
+				)}
+			</svg>
 		</button>
-	);
-}
-
-function MoonIcon() {
-	return (
-		<svg
-			width="14"
-			height="14"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="2"
-			aria-hidden
-		>
-			<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-		</svg>
-	);
-}
-
-function SunIcon() {
-	return (
-		<svg
-			width="14"
-			height="14"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="2"
-			aria-hidden
-		>
-			<circle cx="12" cy="12" r="4" />
-			<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-		</svg>
 	);
 }
