@@ -2,12 +2,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-	/* Same stack as tejastn10.com (the tn10 repo): Geist Pixel Square everywhere, emoji last */
+/* ─── Paper + Pixel (shared with tejastn10.com) ────────────────────
+   Monochrome on warm paper. Manrope 800 for display, DM Sans for text, Geist Mono for labels and
+   code, Geist Pixel Square for the one emphasis word per headline (<em> inside .display).
+   `inline` so a wrapper (.inv) can re-tone its subtree by redefining the raw HSL tokens. */
+@theme inline {
 	--font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-	--font-sans: var(--font-geist-pixel-square), "Geist Pixel Square", monospace, var(--font-emoji);
-	--font-display: var(--font-geist-pixel-square), "Geist Pixel Square", monospace, var(--font-emoji);
-	--font-mono: var(--font-geist-pixel-square), "Geist Pixel Square", monospace, var(--font-emoji);
+	--font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif, var(--font-emoji);
+	--font-display: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace, var(--font-emoji);
+	--font-pixel: var(--font-geist-pixel-square), "Geist Pixel Square", ui-monospace, monospace;
 
 	--color-border: hsl(var(--border));
 	--color-input: hsl(var(--input));
@@ -28,70 +32,95 @@
 	--color-popover-foreground: hsl(var(--popover-foreground));
 	--color-card: hsl(var(--card));
 	--color-card-foreground: hsl(var(--card-foreground));
+	--color-tone: hsl(var(--tone));
 
 	--radius-lg: var(--radius);
-	--radius-md: calc(var(--radius) - 2px);
-	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 6px);
+	--radius-sm: calc(var(--radius) - 10px);
+	--radius-card: var(--radius);
 
-	--animate-glow: glow 1.5s infinite ease-in-out;
+	--ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-	@keyframes glow {
-		0%,
-		100% {
-			opacity: 0.7;
-			text-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
-		}
-		50% {
-			opacity: 1;
-			text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
-		}
-	}
+/* The page column: 1200px of content with a fluid gutter (16px on phones) */
+@utility page {
+	width: 100%;
+	max-width: 1280px;
+	margin-inline: auto;
+	padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
 @layer base {
 	:root {
-		--background: 0 0% 100%;
-		--foreground: 0 0% 0%;
-		--card: 0 0% 100%;
-		--card-foreground: 0 0% 0%;
-		--popover: 0 0% 100%;
-		--popover-foreground: 0 0% 0%;
-		--primary: 0 0% 0%;
-		--primary-foreground: 0 0% 100%;
-		--secondary: 0 0% 93%;
-		--secondary-foreground: 0 0% 0%;
-		--muted: 0 0% 93%;
-		--muted-foreground: 0 0% 42%;
-		--accent: 0 0% 93%;
-		--accent-foreground: 0 0% 0%;
-		--destructive: 0 84.2% 60.2%;
-		--destructive-foreground: 0 0% 98%;
-		--border: 0 0% 85%;
-		--input: 0 0% 85%;
-		--ring: 0 0% 0%;
-		--radius: 0rem;
+		--background: 38 30% 93%;
+		--foreground: 60 5% 13%;
+		--card: 40 25% 88%;
+		--card-foreground: 60 5% 13%;
+		--tone: 39 20% 83%;
+		--popover: 38 30% 93%;
+		--popover-foreground: 60 5% 13%;
+		--primary: 60 5% 13%;
+		--primary-foreground: 38 30% 93%;
+		--secondary: 40 25% 88%;
+		--secondary-foreground: 60 5% 13%;
+		--muted: 40 25% 88%;
+		--muted-foreground: 40 4% 45%;
+		--accent: 39 20% 83%;
+		--accent-foreground: 60 5% 13%;
+		--destructive: 4 62% 46%;
+		--destructive-foreground: 38 30% 93%;
+		--border: 39 15% 81%;
+		--input: 39 15% 81%;
+		--ring: 60 5% 13%;
+		--radius: 1.125rem;
+		color-scheme: light;
 	}
 
 	.dark {
-		--background: 0 0% 0%;
-		--foreground: 0 0% 100%;
-		--card: 0 0% 0%;
-		--card-foreground: 0 0% 100%;
-		--popover: 0 0% 0%;
-		--popover-foreground: 0 0% 100%;
-		--primary: 0 0% 100%;
-		--primary-foreground: 0 0% 0%;
-		--secondary: 0 0% 12%;
-		--secondary-foreground: 0 0% 100%;
-		--muted: 0 0% 10%;
-		--muted-foreground: 0 0% 48%;
-		--accent: 0 0% 14%;
-		--accent-foreground: 0 0% 100%;
-		--destructive: 0 62.8% 30.6%;
-		--destructive-foreground: 0 0% 98%;
-		--border: 0 0% 14%;
-		--input: 0 0% 14%;
-		--ring: 0 0% 65%;
+		--background: 60 5% 8%;
+		--foreground: 38 30% 93%;
+		--card: 45 7% 11%;
+		--card-foreground: 38 30% 93%;
+		--tone: 48 6% 15%;
+		--popover: 45 7% 11%;
+		--popover-foreground: 38 30% 93%;
+		--primary: 38 30% 93%;
+		--primary-foreground: 60 5% 8%;
+		--secondary: 45 7% 11%;
+		--secondary-foreground: 38 30% 93%;
+		--muted: 45 7% 11%;
+		--muted-foreground: 40 6% 58%;
+		--accent: 48 6% 15%;
+		--accent-foreground: 38 30% 93%;
+		--destructive: 4 60% 52%;
+		--destructive-foreground: 38 30% 93%;
+		--border: 48 5% 19%;
+		--input: 48 5% 19%;
+		--ring: 38 30% 93%;
+		color-scheme: dark;
+	}
+
+	/* Inverted band (footer): ink in paper mode, paper in ink mode */
+	.inv {
+		--background: 60 5% 13%;
+		--foreground: 38 30% 93%;
+		--card: 60 4% 17%;
+		--tone: 55 4% 21%;
+		--muted: 60 4% 17%;
+		--muted-foreground: 44 6% 63%;
+		--border: 50 5% 26%;
+		--ring: 38 30% 93%;
+	}
+
+	.dark .inv {
+		--background: 38 30% 93%;
+		--foreground: 60 5% 13%;
+		--card: 40 25% 88%;
+		--tone: 39 20% 83%;
+		--muted: 40 25% 88%;
+		--muted-foreground: 40 4% 41%;
+		--border: 40 14% 78%;
+		--ring: 60 5% 13%;
 	}
 }
 
@@ -101,19 +130,15 @@
 	::before {
 		border-color: var(--color-border, currentColor);
 	}
-	* {
-		font-family: var(--font-sans);
-		line-height: 1.2;
-	}
 	.font-display {
 		font-family: var(--font-display);
-		font-weight: 400;
-		line-height: 1.1;
+		font-weight: 800;
+		letter-spacing: -0.06em;
+		line-height: 1;
 	}
 	code,
 	pre,
-	kbd,
-	.bracket-row {
+	kbd {
 		font-family: var(--font-mono);
 	}
 	html {
@@ -122,12 +147,20 @@
 	body {
 		background: hsl(var(--background));
 		color: hsl(var(--foreground));
+		font-family: var(--font-sans);
+		line-height: 1.6;
 		font-variant-emoji: text;
 		-webkit-font-smoothing: antialiased;
+		overflow-x: clip;
 	}
 	::selection {
 		background: hsl(var(--foreground));
 		color: hsl(var(--background));
+	}
+	:focus-visible {
+		outline: 2px solid hsl(var(--ring));
+		outline-offset: 3px;
+		border-radius: 6px;
 	}
 	button:not(:disabled),
 	[role="button"]:not(:disabled) {
@@ -142,9 +175,9 @@
 /* ─── Section label ───────────────────────────────────────────── */
 .section-label {
 	font-family: var(--font-mono);
-	font-size: 0.7rem;
-	font-weight: 500;
-	letter-spacing: 0.09em;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: hsl(var(--muted-foreground));
 	display: block;
@@ -164,7 +197,7 @@
 	width: 100%;
 	transform: scaleX(0);
 	transform-origin: left;
-	transition: transform 0.25s ease;
+	transition: transform 0.35s var(--ease-out-expo);
 	background: hsl(var(--foreground));
 }
 .underline-slide:hover::after {
@@ -174,68 +207,53 @@
 /* ─── Code ────────────────────────────────────────────────────── */
 pre {
 	overflow-x: auto;
-	padding: 1rem 1.1rem;
-	background: hsl(var(--muted));
+	padding: 1.1rem 1.25rem;
+	background: hsl(var(--card));
 	border: 1px solid hsl(var(--border));
-	font-size: 0.8rem;
-	line-height: 1.65;
+	border-radius: calc(var(--radius) - 4px);
+	font-size: 0.82rem;
+	line-height: 1.7;
 	tab-size: 2;
 }
 :not(pre) > code {
-	font-size: 0.82em;
-	background: hsl(var(--muted));
+	font-size: 0.84em;
+	background: hsl(var(--card));
 	border: 1px solid hsl(var(--border));
-	padding: 0.08rem 0.32rem;
+	border-radius: 6px;
+	padding: 0.08rem 0.34rem;
 }
 
-/* Bordered inline code is taller than a 1.2 line; give text that holds it room to breathe.
-   Whole lists, not just the items with code, so their rhythm stays even */
 :is(p, dd, td, th):has(> code),
 :is(ul, ol):has(code) > li {
-	line-height: 1.7;
-}
-
-/* ─── Bracket field (animated nested-bracket marquee) ─────────── */
-@keyframes bracket-scroll {
-	from {
-		transform: translateX(0);
-	}
-	to {
-		transform: translateX(-50%);
-	}
-}
-.bracket-row {
-	white-space: nowrap;
-	will-change: transform;
-	animation: bracket-scroll linear infinite;
-}
-@keyframes bracket-breathe {
-	0%,
-	100% {
-		opacity: 0.06;
-	}
-	50% {
-		opacity: 0.14;
-	}
-}
-.bracket-breathe {
-	animation: bracket-breathe 6s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-	.bracket-row,
-	.bracket-breathe {
-		animation: none;
-	}
+	line-height: 1.75;
 }
 
 /* The content column (max-w-6xl), as padding so a section's borders still run full width */
 .column {
-	padding-inline: max(0px, calc((100% - 72rem) / 2));
+	padding-inline: 0;
 }
 
-/* ─── Instrument details: plate corners, ruler, registration marks ─ */
+/* The label that opens a content section on the inner pages reads as its heading */
+.column > .section-label.marked:first-child {
+	font-family: var(--font-display);
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.05em;
+	text-transform: none;
+	color: hsl(var(--foreground));
+}
+.column > .section-label.marked:first-child::before {
+	width: 0.28em;
+	height: 0.28em;
+	margin-right: 0.35em;
+	vertical-align: 0.12em;
+}
+
+/* ─── Instrument details: plate corners ─ */
 .plate {
 	position: relative;
+	border-radius: var(--radius);
 }
 .plate::before,
 .plate::after {
@@ -244,8 +262,8 @@ pre {
 	width: 9px;
 	height: 9px;
 	pointer-events: none;
-	opacity: 0.45;
-	transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	opacity: 0;
+	display: none;
 }
 .plate::before {
 	top: -1px;
@@ -263,225 +281,19 @@ pre {
 .plate:hover::after {
 	opacity: 1;
 }
-.ruler {
-	height: 14px;
-	background-image:
-		repeating-linear-gradient(to right, hsl(var(--foreground) / 0.5) 0 1px, transparent 1px 40px),
-		repeating-linear-gradient(to right, hsl(var(--border)) 0 1px, transparent 1px 8px);
-	background-size:
-		100% 12px,
-		100% 6px;
-	background-position:
-		left bottom,
-		left bottom;
-	background-repeat: repeat-x;
-}
 .section-label.marked::before {
 	content: "";
 	display: inline-block;
 	width: 6px;
 	height: 6px;
 	margin-right: 0.6em;
-	border: 1px solid currentColor;
+	background: currentColor;
 	vertical-align: 1px;
 }
 
-/* ─── Mission control: 3D stage, HUD, reveals, backdrop ───────────
-   One curve for everything (motion-design "premium"). Black and white only. */
+/* ─── Motion: one curve for everything (motion-design "premium") ─── */
 :root {
-	--ease: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.stage {
-	position: relative;
-	/* the grid floor runs wider than the stage; never let it widen the page */
-	overflow-x: clip;
-	perspective: 1700px;
-	perspective-origin: 50% 20%;
-	padding: 3.5rem 0 4.5rem;
-}
-.stage-rig {
-	position: relative;
-	transform-style: preserve-3d;
-	transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-}
-html.js .stage-rig {
-	opacity: 0;
-	transform: translateY(70px) rotateX(64deg) scale(0.86);
-	transition:
-		transform 1.3s var(--ease),
-		opacity 0.9s var(--ease);
-}
-html.js .stage[data-in] .stage-rig {
-	opacity: 1;
-	transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-}
-html.js .stage[data-live] .stage-rig {
-	transition: none;
-}
-.stage-body {
-	position: relative;
-	transform: translateZ(0);
-}
-.stage-body .iso-plate {
-	background: transparent;
-	box-shadow: none;
-}
-.stage-body .iso-legend {
-	justify-content: center;
-	text-align: center;
-	max-width: 46rem;
-	margin-inline: auto;
-}
-.stage-body .iso-keys {
-	justify-content: center;
-}
-.stage-ring {
-	position: absolute;
-	left: 50%;
-	top: 46%;
-	width: min(78%, 760px);
-	aspect-ratio: 1;
-	border: 1px solid hsl(var(--foreground) / 0.1);
-	border-radius: 50%;
-	transform: translate(-50%, -50%) translateZ(-90px) rotateX(74deg);
-	pointer-events: none;
-	box-shadow:
-		0 0 0 28px hsl(var(--foreground) / 0.02),
-		inset 0 0 0 60px hsl(var(--foreground) / 0.025);
-}
-.stage-ring::after {
-	content: "";
-	position: absolute;
-	inset: 18%;
-	border: 1px dashed hsl(var(--foreground) / 0.12);
-	border-radius: 50%;
-	animation: stage-spin 60s linear infinite;
-}
-@keyframes stage-spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
-.stage-floor {
-	position: absolute;
-	left: -20%;
-	right: -20%;
-	bottom: 0;
-	height: 62%;
-	transform: perspective(700px) rotateX(68deg);
-	transform-origin: 50% 100%;
-	background-image:
-		linear-gradient(hsl(var(--foreground) / 0.09) 1px, transparent 1px),
-		linear-gradient(90deg, hsl(var(--foreground) / 0.09) 1px, transparent 1px);
-	background-size: 48px 48px;
-	animation: floor-run 9s linear infinite;
-	mask-image: radial-gradient(ellipse at 50% 100%, black 20%, transparent 70%);
-	pointer-events: none;
-}
-@keyframes floor-run {
-	to {
-		background-position: 0 48px;
-	}
-}
-.stage-hud {
-	position: absolute;
-	inset: 0.5rem 0 var(--legend-h, 3.5rem);
-	transform: translateZ(60px);
-	pointer-events: none;
-}
-.stage-corner {
-	position: absolute;
-	width: 22px;
-	height: 22px;
-	border-color: hsl(var(--foreground) / 0.7);
-}
-.stage-corner[data-c="tl"] {
-	top: 0;
-	left: 0;
-	border-top: 1px solid;
-	border-left: 1px solid;
-}
-.stage-corner[data-c="tr"] {
-	top: 0;
-	right: 0;
-	border-top: 1px solid;
-	border-right: 1px solid;
-}
-.stage-corner[data-c="bl"] {
-	bottom: 0;
-	left: 0;
-	border-bottom: 1px solid;
-	border-left: 1px solid;
-}
-.stage-corner[data-c="br"] {
-	bottom: 0;
-	right: 0;
-	border-bottom: 1px solid;
-	border-right: 1px solid;
-}
-.stage-tag {
-	position: absolute;
-	left: 50%;
-	transform: translateX(-50%);
-	font-family: var(--font-mono);
-	font-size: 0.62rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	white-space: nowrap;
-	color: hsl(var(--muted-foreground));
-	display: inline-flex;
-	align-items: center;
-	gap: 0.6em;
-}
-.stage-tag[data-c="top"] {
-	top: -0.45rem;
-	background: hsl(var(--background));
-	padding: 0 0.8em;
-}
-.stage-tag[data-c="bottom"] {
-	bottom: -0.45rem;
-	background: hsl(var(--background));
-	padding: 0 0.8em;
-}
-.stage-dot {
-	width: 5px;
-	height: 5px;
-	background: hsl(var(--foreground));
-	animation: blink 1.6s steps(2, start) infinite;
-}
-@keyframes blink {
-	to {
-		visibility: hidden;
-	}
-}
-.stage-scan {
-	position: absolute;
-	left: 0;
-	right: 0;
-	top: 0;
-	height: 1px;
-	background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.5), transparent);
-	animation: scan 7s var(--ease) infinite;
-	opacity: 0;
-}
-@keyframes scan {
-	0% {
-		top: 0;
-		opacity: 0;
-	}
-	8% {
-		opacity: 1;
-	}
-	60% {
-		top: 100%;
-		opacity: 0.6;
-	}
-	61%,
-	100% {
-		top: 100%;
-		opacity: 0;
-	}
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* reveal on scroll */
@@ -497,23 +309,6 @@ html.js [data-reveal][data-in] {
 	transform: none;
 }
 
-/* site backdrop: a perspective floor toward the horizon */
-.backdrop-floor {
-	position: absolute;
-	left: -30%;
-	right: -30%;
-	bottom: -10%;
-	height: 55%;
-	transform: perspective(600px) rotateX(72deg);
-	transform-origin: 50% 100%;
-	background-image:
-		linear-gradient(hsl(var(--foreground) / 0.05) 1px, transparent 1px),
-		linear-gradient(90deg, hsl(var(--foreground) / 0.05) 1px, transparent 1px);
-	background-size: 64px 64px;
-	animation: floor-run 14s linear infinite;
-	mask-image: linear-gradient(to top, black, transparent 85%);
-}
-
 /* section numbers: § 01 */
 .section-num {
 	font-family: var(--font-mono);
@@ -521,113 +316,6 @@ html.js [data-reveal][data-in] {
 	letter-spacing: 0.16em;
 	color: hsl(var(--muted-foreground));
 }
-
-@media (prefers-reduced-motion: reduce) {
-	.stage-floor,
-	.backdrop-floor,
-	.stage-ring::after,
-	.stage-scan,
-	.stage-dot {
-		animation: none;
-	}
-}
-.stage-body .iso-plate-corner[data-corner="fig"],
-.stage-body .iso-plate-corner[data-corner="title"] {
-	display: none;
-}
-@media (max-width: 640px) {
-	.stage {
-		padding: 2rem 0 3rem;
-	}
-	.stage-tag[data-c="bottom"] {
-		display: none;
-	}
-}
-
-/* ─── Boot intro (components/boot/, ported from tn10) ─────────────── */
-/* The page is rasterised into pixels on a canvas, scanned in, then dissolved into the real page.
-   Until the canvas takes over (.boot-live) the overlay is a plain background, and it fades on
-   its own if JavaScript never runs. */
-.boot-intro {
-	position: fixed;
-	inset: 0;
-	z-index: 100;
-	pointer-events: none;
-	background: hsl(var(--background));
-	animation: boot-out 0.4s ease-out 3s forwards;
-}
-
-.boot-intro.boot-live {
-	background: transparent;
-	animation: none;
-}
-
-.boot-intro.boot-done {
-	display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.boot-intro {
-		display: none;
-	}
-}
-
-/* Set for one synchronous layout read in BootPixels, never painted */
-html.boot-measuring body :not(.boot-intro, .boot-intro *) {
-	transform: none !important;
-	translate: none !important;
-	scale: none !important;
-	transition: none !important;
-}
-
-.boot-canvas {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-}
-
-/* Same voice as .section-label, sitting on the body column */
-.boot-status {
-	position: absolute;
-	bottom: 1.5rem;
-	left: max(1rem, calc(50% - 27rem));
-	display: flex;
-	align-items: center;
-	gap: 0.4rem;
-	padding: 0.35rem 0.5rem;
-	background: hsl(var(--background));
-	font-size: 0.7rem;
-	font-weight: 500;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: hsl(var(--foreground));
-}
-
-.boot-dim {
-	color: hsl(var(--muted-foreground));
-}
-
-.boot-caret {
-	width: 0.5em;
-	height: 0.9em;
-	background: hsl(var(--foreground));
-	animation: boot-blink 0.5s steps(1) infinite;
-}
-
-@keyframes boot-blink {
-	50% {
-		opacity: 0;
-	}
-}
-
-@keyframes boot-out {
-	to {
-		opacity: 0;
-		visibility: hidden;
-	}
-}
-
 
 /* ─── MCP patch cables: the dashes travel toward the auth chip on hover ─── */
 .group:hover .mcp-cable {
@@ -651,18 +339,692 @@ html.boot-measuring body :not(.boot-intro, .boot-intro *) {
 	}
 }
 
-/* ─── Fixed-width code cells (GridText) so columns line up in the pixel font ─── */
+/* ─── Fixed-width code cells (GridText) so box-drawing columns line up; Geist Mono is 0.6em ─── */
 pre :is(x-c, x-w, x-s) {
 	display: inline-block;
-	width: 0.62em;
+	width: 0.6em;
 	text-align: center;
 }
 
 pre x-w {
-	width: 1.24em;
+	width: 1.2em;
 }
 
 pre x-s {
-	width: calc(var(--n) * 0.62em);
+	width: calc(var(--n) * 0.6em);
 	white-space: pre;
+}
+
+/* ─── Components (shared with tejastn10.com) ──────────────────────
+   In the components layer so Tailwind utilities on the same element still win. */
+@layer components {
+	.display {
+		font-family: var(--font-display);
+		font-weight: 800;
+		letter-spacing: -0.075em;
+		line-height: 0.95;
+		text-wrap: balance;
+	}
+
+	.display em {
+		font-family: var(--font-pixel);
+		font-style: normal;
+		font-weight: 400;
+		font-size: 0.72em;
+		letter-spacing: 0;
+	}
+
+	.lead {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(1.25rem, 2.4vw, 2rem);
+		line-height: 1.25;
+		letter-spacing: -0.035em;
+		text-wrap: pretty;
+	}
+
+	.label {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		line-height: 1.45;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: hsl(var(--muted-foreground));
+	}
+
+	.kicker {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+		border-top: 1px solid hsl(var(--border));
+		padding-top: 0.75rem;
+	}
+
+	/* Pill on ink with an arrow disc; the disc turns 45° on hover */
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.375rem 0.375rem 0.375rem 1.125rem;
+		border: 1px solid hsl(var(--foreground));
+		border-radius: 999px;
+		background: hsl(var(--foreground));
+		color: hsl(var(--background));
+		font-family: var(--font-sans);
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1;
+		white-space: nowrap;
+		transition:
+			background-color 0.25s,
+			color 0.25s,
+			border-color 0.25s,
+			transform 0.25s var(--ease-out-expo);
+	}
+	.pill:active {
+		transform: scale(0.97);
+	}
+	.pill .disc {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999px;
+		background: hsl(var(--background));
+		color: hsl(var(--foreground));
+		transition: transform 0.35s var(--ease-out-expo);
+	}
+	.pill.ghost {
+		background: transparent;
+		color: hsl(var(--foreground));
+		border-color: hsl(var(--border));
+	}
+	.pill.ghost .disc {
+		background: hsl(var(--foreground));
+		color: hsl(var(--background));
+	}
+	.pill.ghost:hover {
+		border-color: hsl(var(--foreground));
+	}
+
+	.tag {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding: 0.375rem 0.7rem;
+		border: 1px solid hsl(var(--border));
+		border-radius: 999px;
+		font-size: 0.75rem;
+		line-height: 1.2;
+		color: hsl(var(--muted-foreground));
+		white-space: nowrap;
+	}
+
+	.circle {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid hsl(var(--border));
+		border-radius: 50%;
+		color: hsl(var(--foreground));
+		transition:
+			background-color 0.25s,
+			color 0.25s,
+			border-color 0.25s,
+			transform 0.35s var(--ease-out-expo);
+	}
+	.circle:hover,
+	.group:hover .circle.follow {
+		background: hsl(var(--foreground));
+		color: hsl(var(--background));
+		border-color: hsl(var(--foreground));
+	}
+	.circle.lg {
+		width: clamp(4rem, 8vw, 6.5rem);
+		height: clamp(4rem, 8vw, 6.5rem);
+		font-size: clamp(1.4rem, 2.6vw, 2.3rem);
+	}
+
+	/* Arrow (components/arrow.tsx) points with `rotate`. When its link, button or card is
+	   hovered, a ↗ inside a circle or disc swings to →; every other arrow nudges its own way. */
+	.arrow {
+		rotate: var(--arrow-rot, 0deg);
+		transition:
+			rotate 0.45s var(--ease-out-expo),
+			translate 0.3s var(--ease-out-expo);
+	}
+	:is(a, button, .group):is(:hover, :focus-visible) .arrow[data-dir="up-right"] {
+		translate: 2px -2px;
+	}
+	:is(a, button, .group):is(:hover, :focus-visible) .arrow[data-dir="right"] {
+		translate: 3px 0;
+	}
+	:is(a, button, .group):is(:hover, :focus-visible) .arrow[data-dir="left"] {
+		translate: -3px 0;
+	}
+	:is(a, button, .group):is(:hover, :focus-visible) .arrow[data-dir="up"] {
+		translate: 0 -3px;
+	}
+	:is(a, button, .group):is(:hover, :focus-visible) .arrow[data-dir="down"] {
+		translate: 0 3px;
+	}
+	:is(a, button, .group):is(:hover, :focus-visible) :is(.circle, .disc) .arrow[data-dir="up-right"],
+	:is(.circle, .disc):is(:hover, :focus-visible) .arrow[data-dir="up-right"] {
+		rotate: 0deg;
+		translate: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.arrow {
+			transition: none;
+		}
+	}
+
+	/* Headline words rise out of their own masks (see components/headline.tsx) */
+	.rise {
+		display: inline-block;
+		overflow: hidden;
+		padding-block: 0.04em 0.22em;
+		margin-block: -0.04em -0.22em;
+		vertical-align: bottom;
+	}
+	.rise > span {
+		display: inline-block;
+		transform: translateY(130%);
+		transition: transform 0.9s var(--ease-out-expo);
+		transition-delay: calc(var(--i, 0) * 60ms);
+	}
+	html:not(.js) .rise > span,
+	[data-in] .rise > span,
+	.rise-now .rise > span {
+		transform: none;
+	}
+	.rise-now .rise > span {
+		animation: rise-in 0.9s var(--ease-out-expo) both;
+		animation-delay: calc(var(--i, 0) * 60ms + 0.1s);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.rise > span,
+		.rise-now .rise > span {
+			transform: none;
+			transition: none;
+			animation: none;
+		}
+	}
+}
+
+@keyframes rise-in {
+	from {
+		transform: translateY(130%);
+	}
+}
+
+@keyframes theme-flip {
+	from {
+		transform: translateY(14px) rotate(-60deg);
+		opacity: 0;
+	}
+}
+
+/* ─── Figure plates (components/plates): flat drawings on a dotted drafting sheet ───
+   Each plate is a [data-reveal] block; its drawing starts moving once the plate is in ([data-in]). */
+@layer components {
+	.fig {
+		position: relative;
+		overflow: hidden;
+		border: 1px solid hsl(var(--border));
+		border-radius: var(--radius);
+		background: hsl(var(--card));
+	}
+	.fig-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.8rem 1.1rem;
+		border-bottom: 1px solid hsl(var(--border));
+	}
+	.fig-live {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6em;
+		color: hsl(var(--foreground));
+	}
+	.fig-live::before {
+		content: "";
+		width: 6px;
+		height: 6px;
+		background: currentColor;
+		animation: fig-blink 1.6s steps(2, start) infinite;
+	}
+	.fig-body {
+		position: relative;
+		padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 3.2vw, 2.5rem);
+		background-image: radial-gradient(hsl(var(--foreground) / 0.13) 1px, transparent 1.3px);
+		background-size: 18px 18px;
+		background-position: center;
+	}
+	.caret {
+		display: inline-block;
+		width: 0.5em;
+		height: 1em;
+		vertical-align: -0.15em;
+		background: hsl(var(--foreground));
+		animation: fig-blink 1.1s steps(2, start) infinite;
+	}
+
+	/* Cables (wires.tsx): drawn in, then a pixel packet runs along each one */
+	.wire {
+		fill: none;
+		stroke: hsl(var(--foreground) / 0.3);
+		stroke-width: 1.25;
+		stroke-dasharray: 100;
+		stroke-dashoffset: 100;
+		transition:
+			stroke 0.3s,
+			stroke-width 0.3s;
+	}
+	[data-in] .wire {
+		animation: wire-draw 1.1s var(--ease) var(--d, 0s) forwards;
+	}
+	.wire-dashed {
+		stroke-dasharray: 1.4 1.4;
+		stroke-dashoffset: 0;
+		opacity: 0;
+		transition: opacity 0.8s 0.6s;
+	}
+	[data-in] .wire-dashed {
+		opacity: 1;
+		animation: wire-march 1.2s linear infinite;
+	}
+	[data-hot] .wire {
+		stroke: hsl(var(--foreground));
+		stroke-width: 1.75;
+	}
+	.wire-packet {
+		fill: none;
+		stroke: hsl(var(--foreground));
+		stroke-width: 3.5;
+		stroke-dasharray: 4 196;
+		stroke-dashoffset: 4;
+	}
+	[data-in] .wire-packet {
+		animation: wire-run 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+		animation-delay: calc(var(--d, 0s) + 1.2s);
+	}
+
+	/* Ports, sockets and the core they patch into */
+	.port,
+	.socket {
+		position: relative;
+		z-index: 1;
+		transition: border-color 0.3s;
+	}
+	.port:hover,
+	.socket:hover {
+		border-color: hsl(var(--foreground));
+	}
+	.port-jack {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 0.75rem;
+		height: 0.75rem;
+		border: 1px solid hsl(var(--muted-foreground) / 0.6);
+		border-radius: 999px;
+	}
+	.port-jack::after {
+		content: "";
+		width: 0.3rem;
+		height: 0.3rem;
+		border-radius: 999px;
+		background: hsl(var(--border));
+		transition: background-color 0.4s 0.9s;
+	}
+	[data-in] .port-jack::after {
+		background: hsl(var(--foreground));
+	}
+	.core::after {
+		content: "";
+		position: absolute;
+		inset: -1px;
+		border: 1px solid hsl(var(--foreground));
+		border-radius: inherit;
+		opacity: 0;
+		pointer-events: none;
+	}
+	[data-in] .core::after {
+		animation: core-pulse 2.6s var(--ease) 1.4s infinite;
+	}
+	.module {
+		position: relative;
+		z-index: 1;
+	}
+	.module-count {
+		padding: 0.1rem 0.45rem;
+		border-radius: 999px;
+		background: hsl(var(--card));
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		color: hsl(var(--muted-foreground));
+		transition:
+			background-color 0.3s,
+			color 0.3s;
+	}
+	.module:hover {
+		border-color: hsl(var(--foreground));
+		background: hsl(var(--foreground));
+		color: hsl(var(--background));
+	}
+	.module:hover .module-count {
+		background: hsl(var(--background) / 0.16);
+		color: hsl(var(--background));
+	}
+
+	/* Type case: one block per skill, dropped in by drawer; a hovered drawer inks in a wave */
+	.type-block {
+		width: 0.7rem;
+		height: 0.7rem;
+		background: hsl(var(--foreground) / 0.3);
+		transition: background-color 0.25s;
+		transition-delay: calc(var(--i) * 22ms);
+	}
+	[data-in] .type-block {
+		animation: block-drop 0.5s var(--ease) both;
+		animation-delay: calc(0.2s + var(--g) * 55ms + var(--i) * 20ms);
+	}
+	.drawer:hover {
+		border-color: hsl(var(--foreground));
+	}
+	.drawer:hover .type-block {
+		background: hsl(var(--foreground));
+	}
+
+	/* Sequencer: a playhead sweeps the tracks; each step inks as it passes */
+	.seq-track,
+	.seq-lane {
+		--T: 6.5s;
+	}
+	.seq-track {
+		isolation: isolate;
+	}
+	.seq-track::before {
+		content: "";
+		position: absolute;
+		inset-inline: 0.5rem;
+		top: 50%;
+		z-index: -1;
+		height: 1px;
+		background: hsl(var(--border));
+	}
+	.seq-step {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 0;
+		height: 2rem;
+		padding-inline: 0.5rem;
+		border: 1px solid hsl(var(--border));
+		border-radius: 999px;
+		background: hsl(var(--background));
+		font-size: 0.72rem;
+	}
+	[data-in] .seq-step {
+		animation: seq-hit var(--T) linear infinite;
+		animation-delay: calc((var(--c) + 0.5) / var(--cols) * var(--T));
+	}
+	.seq-head {
+		position: absolute;
+		top: -0.5rem;
+		bottom: -0.5rem;
+		left: 0;
+		width: 2px;
+		background: hsl(var(--foreground));
+		opacity: 0;
+	}
+	.seq-head::before {
+		content: "";
+		position: absolute;
+		top: -4px;
+		left: -3px;
+		width: 8px;
+		height: 8px;
+		background: inherit;
+	}
+	[data-in] .seq-head {
+		opacity: 1;
+		animation: seq-sweep var(--T) linear infinite;
+	}
+
+	/* Stamped sheets: fanned papers; a stamp lands on each */
+	.sheet {
+		transform: rotate(calc(var(--o) * 6deg))
+			translateY(calc(var(--o) * var(--o) * 0.75rem));
+		transition: transform 0.8s var(--ease);
+		transition-delay: calc((var(--o) + 1) * 80ms);
+	}
+	.sheet + .sheet {
+		margin-left: clamp(-1.75rem, -3.5vw, -0.75rem);
+	}
+	html.js .fig:not([data-in]) .sheet {
+		transform: translateY(2.5rem) rotate(0deg);
+	}
+	.sheets:hover .sheet {
+		transform: translateX(calc(var(--o) * 1.4rem)) rotate(calc(var(--o) * 10deg))
+			translateY(calc(var(--o) * var(--o) * 1.1rem));
+		transition-delay: 0s;
+	}
+	.stamp {
+		position: absolute;
+		/* toward the sheet's outer edge, so the sheet on top never hides it */
+		left: calc(50% + var(--o) * 17%);
+		bottom: 11%;
+		translate: -50% 0;
+		padding: 0.2rem 0.45rem;
+		border: 2px solid hsl(var(--foreground));
+		border-radius: 4px;
+		font-family: var(--font-mono);
+		font-size: clamp(0.48rem, 1.1vw, 0.66rem);
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		rotate: -12deg;
+		opacity: 0;
+	}
+	[data-in] .stamp {
+		animation: stamp-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+		animation-delay: calc(0.8s + var(--s) * 0.28s);
+	}
+
+	/* Commit gate: commands type out, results print a beat later */
+	.gate-line {
+		opacity: 0;
+	}
+	[data-in] .gate-line {
+		animation: gate-in 0.25s var(--ease) both;
+		animation-delay: calc(var(--t) + 0.4s);
+	}
+	.gate-type {
+		display: inline-block;
+		vertical-align: bottom;
+		white-space: pre;
+	}
+	[data-in] .gate-type {
+		animation: gate-type calc(var(--n) * 28ms) steps(var(--n)) both;
+		animation-delay: calc(var(--t) + 0.5s);
+	}
+	.gate-x,
+	.gate-ok {
+		font-weight: 700;
+	}
+	.gate-line[data-kind="fail"] {
+		color: hsl(var(--muted-foreground));
+	}
+
+	/* Routes board: a pixel bar fills, then the status flips to ready */
+	.route-cell {
+		width: 0.42rem;
+		height: 0.75rem;
+		background: hsl(var(--tone));
+	}
+	[data-in] .route-cell {
+		animation: cell-fill 0.2s steps(1) both;
+		animation-delay: calc(0.5s + var(--r) * 0.5s + var(--c) * 45ms);
+	}
+	.route-status {
+		display: inline-grid;
+	}
+	.route-wait,
+	.route-ready {
+		grid-area: 1 / 1;
+	}
+	.route-ready {
+		color: hsl(var(--foreground));
+		opacity: 0;
+	}
+	[data-in] .route-wait {
+		animation: fade-out 0.3s both;
+		animation-delay: calc(0.5s + var(--r) * 0.5s + 0.65s);
+	}
+	[data-in] .route-ready {
+		animation: fade-in 0.3s both;
+		animation-delay: calc(0.5s + var(--r) * 0.5s + 0.65s);
+	}
+
+	/* Without JavaScript nothing triggers [data-in]: show the finished drawing */
+	html:not(.js) :is(.gate-line, .stamp, .route-ready) {
+		opacity: 1;
+	}
+	html:not(.js) .route-wait {
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.fig *,
+		.fig *::before,
+		.fig *::after {
+			animation-duration: 1ms !important;
+			animation-delay: 0s !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0s !important;
+		}
+		.wire-packet,
+		.seq-head,
+		.core::after {
+			display: none;
+		}
+	}
+}
+
+@keyframes fig-blink {
+	to {
+		visibility: hidden;
+	}
+}
+@keyframes wire-draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes wire-run {
+	from {
+		stroke-dashoffset: 4;
+	}
+	to {
+		stroke-dashoffset: -100;
+	}
+}
+@keyframes wire-march {
+	to {
+		stroke-dashoffset: -2.8;
+	}
+}
+@keyframes core-pulse {
+	from {
+		opacity: 0.55;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: scale(1.14);
+	}
+}
+@keyframes block-drop {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+}
+@keyframes seq-hit {
+	0%,
+	9% {
+		background: hsl(var(--foreground));
+		border-color: hsl(var(--foreground));
+		color: hsl(var(--background));
+	}
+	24%,
+	100% {
+		background: hsl(var(--background));
+		border-color: hsl(var(--border));
+		color: hsl(var(--foreground));
+	}
+}
+@keyframes seq-sweep {
+	from {
+		left: 0;
+	}
+	to {
+		left: 100%;
+	}
+}
+@keyframes stamp-in {
+	from {
+		opacity: 0;
+		scale: 1.9;
+	}
+	60% {
+		opacity: 1;
+	}
+	to {
+		opacity: 0.88;
+		scale: 1;
+	}
+}
+@keyframes gate-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes gate-type {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+@keyframes cell-fill {
+	to {
+		background: hsl(var(--foreground));
+	}
+}
+@keyframes fade-in {
+	to {
+		opacity: 1;
+	}
+}
+@keyframes fade-out {
+	to {
+		opacity: 0;
+	}
 }

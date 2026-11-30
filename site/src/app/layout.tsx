@@ -1,15 +1,31 @@
 import "./globals.css";
 
-import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Geist_Mono, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
-import { PageLines } from "@/components/page-lines";
 import { Reveal } from "@/components/reveal";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SITE } from "@/data/site";
+
+// Same type as tejastn10.com: Manrope for display, DM Sans for text, Geist Mono for labels and
+// code, Geist Pixel Square for the one emphasis word per headline
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+const geistMono = Geist_Mono({
+	subsets: ["latin"],
+	variable: "--font-geist-mono",
+	display: "swap",
+});
+
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#f2eee7" },
+		{ media: "(prefers-color-scheme: dark)", color: "#151513" },
+	],
+};
 
 export const metadata: Metadata = {
 	title: {
@@ -24,8 +40,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html
 			lang="en"
+			id="top"
 			suppressHydrationWarning
-			className={`${GeistMono.variable} ${GeistPixelSquare.variable}`}
+			className={`${manrope.variable} ${dmSans.variable} ${geistMono.variable} ${GeistPixelSquare.variable}`}
 		>
 			<head>
 				<script
@@ -35,12 +52,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 			</head>
 			<body className="antialiased">
 				<ThemeProvider>
-					<PageLines />
-					<div className="relative z-10 flex min-h-screen flex-col">
+					<div className="relative flex min-h-screen flex-col">
 						<Nav />
-						<main className="mx-auto w-full max-w-[1800px] flex-1 px-5 pt-16 sm:px-8 lg:px-12 xl:px-16">
-							{children}
-						</main>
+						<main className="page flex-1 pt-24">{children}</main>
 						<Footer />
 						<Reveal />
 					</div>
