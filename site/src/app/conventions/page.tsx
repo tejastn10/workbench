@@ -14,7 +14,6 @@ export default function ConventionsPage() {
 		<>
 			<PageHeader
 				fig="Fig 6"
-				figTitle="Pin tumbler"
 				figure={<Lock />}
 				label="Conventions"
 				title="AGENTS.md is the source of truth"

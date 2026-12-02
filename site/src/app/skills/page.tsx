@@ -19,7 +19,6 @@ export default function SkillsPage() {
 		<>
 			<PageHeader
 				fig="Fig 2"
-				figTitle="Parts cabinet"
 				figure={<Cabinet />}
 				label="Skills"
 				title="Ranked, opinionated, per stack"

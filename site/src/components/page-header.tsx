@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Decode } from "@/components/decode";
-import { Stage } from "@/components/stage";
+import { Arrow } from "@/components/arrow";
+import { Headline } from "@/components/headline";
 
 type Props = {
 	label: string;
@@ -9,42 +9,39 @@ type Props = {
 	intro?: ReactNode;
 	fig?: string;
 	figure?: ReactNode;
-	figTitle?: string;
 };
 
-// Centred page opening: HUD label, title, intro, then the page's figure on its 3D stage.
-export function PageHeader({ label, title, intro, fig, figure, figTitle }: Props) {
+// Page opening: a back link and kicker, a huge headline that rises in on load, the intro, then
+// the page's figure plate
+export function PageHeader({ label, title, intro, fig, figure }: Props) {
 	return (
-		<header className="relative border-b border-border">
-			<div className="mx-auto max-w-3xl pt-14 text-center sm:pt-20">
+		<header className="relative pt-[clamp(1.5rem,4vw,3rem)]">
+			<div className="kicker label">
 				<Link
 					href="/"
-					className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground underline-slide hover:text-foreground"
+					className="group inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
 				>
-					← workbench
+					<Arrow direction="left" />
+					Workbench
 				</Link>
-				<span className="section-label marked mt-8 block">
-					<Decode text={fig ? `${fig} / ${label}` : label} />
-				</span>
-				<h1 className="font-display mt-4 text-[2.6rem] leading-[0.98] sm:text-6xl xl:text-7xl">
-					{title}
-				</h1>
-				{intro ? (
-					<p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-						{intro}
-					</p>
-				) : null}
+				<span>{fig ? `${fig} / ${label}` : label}</span>
 			</div>
+			<Headline
+				as="h1"
+				text={title}
+				immediate
+				className="mt-[clamp(1.1rem,3.2vw,2.75rem)] max-w-[16ch] text-[clamp(3rem,9vw,8rem)]"
+			/>
+			{intro ? (
+				<p className="mt-[clamp(1.1rem,2.6vw,1.75rem)] max-w-[56ch] text-[clamp(1rem,1.8vw,1.15rem)] text-muted-foreground">
+					{intro}
+				</p>
+			) : null}
 			{figure ? (
-				<div className="mx-auto mt-6 max-w-6xl">
-					<Stage code={fig ?? ""} label={figTitle ?? label}>
-						{figure}
-					</Stage>
-				</div>
+				<div className="mt-[clamp(2rem,5vw,3.5rem)] mb-4">{figure}</div>
 			) : (
-				<div className="h-14" />
+				<div className="h-10" />
 			)}
-			<div className="ruler" aria-hidden />
 		</header>
 	);
 }

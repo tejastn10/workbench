@@ -25,7 +25,6 @@ export default function TemplatesPage() {
 		<>
 			<PageHeader
 				fig="Fig 4"
-				figTitle="Stamp rack"
 				figure={<Stamps />}
 				label="Templates"
 				title="Docs that render clean"

@@ -15,7 +15,6 @@ export default function InstallPage() {
 		<>
 			<PageHeader
 				fig="Fig 7"
-				figTitle="Four routes up"
 				figure={<Launch />}
 				label="Install"
 				title="Any agent, or a plugin"

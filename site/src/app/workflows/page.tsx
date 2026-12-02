@@ -39,7 +39,6 @@ export default function WorkflowsPage() {
 		<>
 			<PageHeader
 				fig="Fig 3"
-				figTitle="Sequencer"
 				figure={<Sequencer />}
 				label="Composition"
 				title="Use skills together"

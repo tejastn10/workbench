@@ -18,7 +18,6 @@ export default function McpPage() {
 		<>
 			<PageHeader
 				fig="Fig 5"
-				figTitle="Ground station"
 				figure={<GroundStation />}
 				label="MCP & tooling"
 				title="Docs on tap, GitHub via gh"
