@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "@/components/code-block";
-import { GroundStation } from "@/components/figures/players";
 import { Jack } from "@/components/jack";
 import { PageHeader } from "@/components/page-header";
+import { Switchboard } from "@/components/plates/switchboard";
 import { MCP_ADD, MCP_JSON, SITE } from "@/data/site";
 import { getMcpServers } from "@/lib/content";
 
@@ -18,7 +18,7 @@ export default function McpPage() {
 		<>
 			<PageHeader
 				fig="Fig 5"
-				figure={<GroundStation />}
+				figure={<Switchboard servers={servers} />}
 				label="MCP & tooling"
 				title="Docs on tap, GitHub via gh"
 				intro="Context7 covers version-pinned docs for the long tail, so there are no per-framework servers. GitHub access is the gh CLI, not an MCP server — it's already authenticated and adds no tool-list bloat."
@@ -34,14 +34,14 @@ export default function McpPage() {
 								href={`${SITE.repo}/blob/main/${s.doc}`}
 								className="group block p-4 transition-colors hover:bg-muted"
 							>
-								<div className="flex items-center gap-3">
+								<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
 									<Jack />
 									<span className="text-sm font-bold group-hover:underline">{s.name}</span>
 									<span
 										aria-hidden="true"
 										className="mcp-cable h-px min-w-6 flex-1 bg-[repeating-linear-gradient(to_right,hsl(var(--muted-foreground)/0.5)_0_5px,transparent_5px_9px)]"
 									/>
-									<span className="shrink-0 border border-border bg-background px-1.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">
+									<span className="max-w-full truncate rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">
 										{s.auth}
 									</span>
 								</div>
