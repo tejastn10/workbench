@@ -41,6 +41,26 @@ export const ANATOMY = [
 	},
 ];
 
+// What each workflow skill sequences, step by step (the sequencer on /workflows)
+export const WORKFLOW_STEPS = [
+	{
+		name: "new-feature",
+		steps: ["grill", "PRD", "design", "phases", "build", "review", "ship"],
+	},
+	{
+		name: "ship-change",
+		steps: ["orient", "domain skill", "tdd", "deslopify", "commits", "self-review", "ship"],
+	},
+	{
+		name: "handle-incident",
+		steps: ["page", "respond", "mitigate", "root cause", "hotfix", "postmortem"],
+	},
+	{
+		name: "adopt-repo",
+		steps: ["orient", "CONTEXT.md", "install", "deviations", "out-of-scope"],
+	},
+];
+
 export const INSTALL_SHORT = `# any agent — Claude Code, Codex, Cursor, Copilot, …
 npx skills@latest add tejastn10/workbench`;
 

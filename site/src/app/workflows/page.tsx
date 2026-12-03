@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "@/components/code-block";
-import { Sequencer } from "@/components/figures/players";
 import { PageHeader } from "@/components/page-header";
+import { Sequencer } from "@/components/plates/sequencer";
 import { Section } from "@/components/section";
 import { SkillCard } from "@/components/skill-card";
 import { SITE } from "@/data/site";
