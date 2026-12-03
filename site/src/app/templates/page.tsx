@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Stamps } from "@/components/figures/players";
 import { GridText } from "@/components/grid-text";
 import { PageHeader } from "@/components/page-header";
+import { Sheets } from "@/components/plates/sheets";
 import { SITE } from "@/data/site";
 import { getTemplates } from "@/lib/content";
 
@@ -25,7 +25,7 @@ export default function TemplatesPage() {
 		<>
 			<PageHeader
 				fig="Fig 4"
-				figure={<Stamps />}
+				figure={<Sheets templates={templates} />}
 				label="Templates"
 				title="Docs that render clean"
 				intro="Copied into a project, driven by the skills in skills/docs and skills/debugging. Never edited in place."
