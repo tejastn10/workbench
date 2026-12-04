@@ -61,6 +61,14 @@ export const WORKFLOW_STEPS = [
 	},
 ];
 
+// The four ways in (the routes board on /install)
+export const ROUTES = [
+	{ to: "Any agent", via: "npx skills@latest add tejastn10/workbench" },
+	{ to: "Claude Code", via: "claude plugins install workbench@tejastn10" },
+	{ to: "Editable", via: "git clone … && scripts/install-skills.sh" },
+	{ to: "Codex", via: "ln -sf ~/workbench/AGENTS.md ~/.codex/AGENTS.md" },
+];
+
 export const INSTALL_SHORT = `# any agent — Claude Code, Codex, Cursor, Copilot, …
 npx skills@latest add tejastn10/workbench`;
 

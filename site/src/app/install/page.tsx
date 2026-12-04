@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "@/components/code-block";
-import { Launch } from "@/components/figures/players";
 import { PageHeader } from "@/components/page-header";
+import { Routes } from "@/components/plates/routes";
 import { INSTALL_AGNOSTIC, INSTALL_FULL, INSTALL_PLUGIN, INSTALL_TARGETS, SITE } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function InstallPage() {
 		<>
 			<PageHeader
 				fig="Fig 7"
-				figure={<Launch />}
+				figure={<Routes />}
 				label="Install"
 				title="Any agent, or a plugin"
 				intro={
