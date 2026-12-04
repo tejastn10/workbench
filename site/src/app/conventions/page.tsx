@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Lock } from "@/components/figures/players";
 import { PageHeader } from "@/components/page-header";
+import { CommitGate } from "@/components/plates/commit-gate";
 import { CONVENTIONS, SITE } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function ConventionsPage() {
 		<>
 			<PageHeader
 				fig="Fig 6"
-				figure={<Lock />}
+				figure={<CommitGate />}
 				label="Conventions"
 				title="AGENTS.md is the source of truth"
 				intro="Cross-tool — Claude Code, Codex, and VS Code all read AGENTS.md, so a convention lives there once instead of being duplicated into per-tool config. Per-project domain glossary and context go in each repo's CONTEXT.md."
