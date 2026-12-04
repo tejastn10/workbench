@@ -17,29 +17,32 @@ export const NAV = [
 	{ href: "/install", label: "Install" },
 ];
 
-// The home-page figure, read part by part. Part → what it is in the workbench.
+// The home-page figure (the patch bay), read part by part. Part → what it is in the workbench.
 export const ANATOMY = [
 	{
-		organ: "Core node",
-		is: "AGENTS.md + workflows",
-		body: "Every agent docks here first. The conventions and the four workflows decide which module the next step goes to.",
-	},
-	{
-		organ: "Capsule",
+		part: "Ports",
 		is: "Your agent",
-		body: "Claude Code, Codex, Cursor or VS Code — any of them docks on the same port and gets the same station.",
+		body: "Claude Code, Codex, Cursor or VS Code — any of them plugs into the same bay and gets the same bench.",
 	},
 	{
-		organ: "Truss",
+		part: "Core",
+		is: "AGENTS.md + workflows",
+		body: "Every agent patches in here first. The conventions and the four workflows decide which module the next step goes to.",
+	},
+	{
+		part: "Cables",
 		is: "Skill descriptions",
-		body: "The signal runs along it: each skill's description is what routes a task to the right module.",
+		body: "The signal runs along them: each skill's description is what routes a task to the right module.",
 	},
 	{
-		organ: "Modules",
+		part: "Modules",
 		is: "Skill categories",
-		body: "One module per category — planning, design, quality, data, deployment and the rest. Hover one to see how many skills it holds.",
+		body: "One per category — planning, design, quality, data, deployment and the rest. Each shows how many skills it holds.",
 	},
 ];
+
+// The agents drawn plugged into the patch bay
+export const AGENTS = ["Claude Code", "Codex", "Cursor", "VS Code", "Copilot"];
 
 // What each workflow skill sequences, step by step (the sequencer on /workflows)
 export const WORKFLOW_STEPS = [

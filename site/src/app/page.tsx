@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { BootIntro } from "@/components/boot/boot-intro";
+import { Arrow } from "@/components/arrow";
 import { CodeBlock } from "@/components/code-block";
-import { Decode } from "@/components/decode";
+import { Headline } from "@/components/headline";
 import { Jack } from "@/components/jack";
-import { Stage } from "@/components/stage";
-import { Station } from "@/components/station";
+import { PatchBay } from "@/components/plates/patch-bay";
 import { ANATOMY, INSTALL_SHORT, SITE } from "@/data/site";
 import { getMcpServers, getSkillCount, getSkills, getTemplates } from "@/lib/content";
 
@@ -54,14 +53,20 @@ function Head({
 	intro?: string;
 }) {
 	return (
-		<div className="mx-auto max-w-3xl text-center">
-			<span className="section-num">§ {n}</span>
-			<span className="section-label marked mt-2 block">{label}</span>
+		<div>
+			<div data-reveal className="kicker label">
+				<span>
+					{n} / {label}
+				</span>
+			</div>
 			{title ? (
-				<h2 className="font-display mt-3 text-3xl sm:text-4xl lg:text-5xl">{title}</h2>
+				<Headline
+					text={title}
+					className="mt-[clamp(1rem,2.8vw,2.25rem)] text-[clamp(2.5rem,7vw,6rem)]"
+				/>
 			) : null}
 			{intro ? (
-				<p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+				<p data-reveal className="mt-5 max-w-[56ch] text-muted-foreground">
 					{intro}
 				</p>
 			) : null}
@@ -78,124 +83,125 @@ export default function Home() {
 
 	return (
 		<>
-			<BootIntro />
-
-			{/* ── Hero: centred, the station on its stage ───────────── */}
-			<section className="relative border-b border-border">
-				<div className="mx-auto max-w-4xl pt-16 text-center sm:pt-24">
-					<span className="section-label marked">
-						<Decode text="Workbench / personal / open / MIT" />
-					</span>
-					<h1 className="font-display mt-7 text-[2.8rem] leading-[0.95] sm:text-7xl lg:text-8xl">
-						One bench for
-						<br />
-						<span className="text-muted-foreground">every coding agent.</span>
-					</h1>
-					<p className="mx-auto mt-7 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-						{SITE.tagline} Whichever agent you drive pulls from the same conventions —{" "}
-						<span className="italic">{SITE.sub.toLowerCase()}</span>
-					</p>
-					<div className="mt-9 flex flex-wrap justify-center gap-2 font-mono text-xs uppercase tracking-wider">
-						<Link
-							href="/skills"
-							className="plate border border-foreground bg-foreground px-5 py-3 font-mono text-background transition-opacity hover:opacity-80"
-						>
-							Browse skills →
-						</Link>
-						<a
-							href={SITE.repo}
-							className="plate border border-border bg-background px-5 py-3 transition-colors hover:border-foreground/40"
-						>
-							GitHub repo
-						</a>
-						<a
-							href={`${SITE.repo}/blob/main/AGENTS.md`}
-							className="plate border border-border bg-background px-5 py-3 transition-colors hover:border-foreground/40"
-						>
-							AGENTS.md
-						</a>
-					</div>
+			{/* ── Hero: the line, then the patch bay ── */}
+			<section className="relative pt-[clamp(1.5rem,5vw,4rem)]">
+				<p className="label text-center">Workbench · personal · open · MIT</p>
+				<Headline
+					as="h1"
+					text="One bench, *every agent.*"
+					immediate
+					className="mx-auto mt-[clamp(1.25rem,3.5vw,2.75rem)] max-w-[12ch] text-center text-[clamp(3.5rem,12vw,11rem)]"
+				/>
+				<p className="lead mx-auto mt-[clamp(1.5rem,3.5vw,2.5rem)] max-w-[30em] text-center text-muted-foreground">
+					{SITE.tagline} {SITE.sub}
+				</p>
+				<div className="mt-9 flex flex-wrap justify-center gap-3">
+					<Link href="/skills" className="pill">
+						Browse skills
+						<span className="disc">
+							<Arrow />
+						</span>
+					</Link>
+					<a href={SITE.repo} className="pill ghost">
+						GitHub repo
+						<span className="disc">
+							<Arrow />
+						</span>
+					</a>
+					<a href={`${SITE.repo}/blob/main/AGENTS.md`} className="pill ghost">
+						AGENTS.md
+						<span className="disc">
+							<Arrow />
+						</span>
+					</a>
 				</div>
-				<div className="mx-auto mt-4 max-w-6xl">
-					<Stage code="Fig 1" label="Docking">
-						<Station />
-					</Stage>
+				<div className="mt-[clamp(2.5rem,6vw,4.5rem)]">
+					<PatchBay groups={groups} skills={skillCount} />
 				</div>
-				<div className="mx-auto max-w-xl pb-16">
+				<div className="mx-auto mt-10 max-w-xl pb-8">
 					<CodeBlock code={INSTALL_SHORT} />
 				</div>
-				<div className="ruler" aria-hidden />
 			</section>
 
 			{/* ── Telemetry ─────────────────────────────────────────── */}
-			<section data-reveal className="border-b border-border py-16">
-				<Head n="01" label="Telemetry" />
-				<dl className="plate mx-auto mt-9 grid max-w-5xl grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
+			<section className="py-[clamp(3rem,7vw,6rem)]">
+				<Head n="01" label="Telemetry" title="Counted, *not guessed.*" />
+				<dl
+					data-reveal
+					className="mt-[clamp(1.75rem,4vw,2.75rem)] grid grid-cols-2 gap-3 sm:grid-cols-4"
+				>
 					{[
 						[skillCount, "skills"],
 						[groups.length, "categories"],
 						[templates.length, "doc templates"],
 						[mcpCount, "MCP / tools"],
 					].map(([n, label]) => (
-						<div key={label as string} className="bg-background p-6 text-center">
-							<dd className="font-display text-4xl tabular-nums sm:text-5xl lg:text-6xl">
+						<div
+							key={label as string}
+							className="flex flex-col-reverse gap-2 rounded-card bg-card p-6"
+						>
+							<dt className="label">{label}</dt>
+							<dd className="display text-[clamp(3rem,6vw,5rem)] tabular-nums">
 								{String(n).padStart(2, "0")}
 							</dd>
-							<dt className="section-label mt-2">{label}</dt>
 						</div>
 					))}
 				</dl>
 			</section>
 
 			{/* ── How it fits together ─────────────────────────────── */}
-			<section data-reveal className="border-b border-border py-16">
+			<section className="py-[clamp(3rem,7vw,6rem)]">
 				<Head
 					n="02"
 					label="How it fits together"
-					title="Read it like a station"
-					intro="The agent docks; the workbench decides which module it works in next, and what it does there."
+					title="Read it like *a patch bay.*"
+					intro="The agent plugs in; the workbench decides which module it works in next, and what it does there."
 				/>
-				<dl className="plate mx-auto mt-9 grid max-w-6xl gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+				<dl
+					data-reveal
+					className="mt-[clamp(1.75rem,4vw,2.75rem)] grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4"
+				>
 					{ANATOMY.map((part, i) => (
-						<div key={part.organ} className="bg-background p-6">
-							<span className="section-num">0{i + 1}</span>
-							<dt className="section-label mt-3">{part.organ}</dt>
-							<dd className="mt-2 text-sm font-bold">{part.is}</dd>
-							<dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{part.body}</dd>
+						<div key={part.part} className="border-t border-foreground pt-4">
+							<span className="label">0{i + 1}</span>
+							<dt className="mt-4 font-display text-[1.4rem] tracking-[-0.04em]">{part.part}</dt>
+							<dd className="mt-2 font-medium">{part.is}</dd>
+							<dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{part.body}</dd>
 						</div>
 					))}
 				</dl>
 			</section>
 
 			{/* ── Categories: a bar per category, as long as it is big ── */}
-			<section data-reveal className="border-b border-border py-16">
-				<Head n="03" label="Skills by category" title="The modules" />
-				<ul className="mx-auto mt-9 grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+			<section className="py-[clamp(3rem,7vw,6rem)]">
+				<Head n="03" label="Skills by category" title="The *modules.*" />
+				<ul
+					data-reveal
+					className="mt-[clamp(1.75rem,4vw,2.75rem)] grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+				>
 					{groups.map((g, i) => (
 						<li key={g.category}>
 							{/* A station module: code + status jack, and one pixel segment per skill */}
 							<Link
 								href={`/skills#${g.category}`}
-								className="plate group block border border-border bg-card p-4 transition-colors hover:border-foreground/40"
+								className="group block rounded-card border border-border bg-card p-5 transition-[transform,border-color] duration-500 ease-out-expo hover:-translate-y-1 hover:border-foreground"
 							>
 								<div className="flex items-center justify-between">
-									<span className="section-num">MOD {String(i + 1).padStart(2, "0")}</span>
+									<span className="label">MOD {String(i + 1).padStart(2, "0")}</span>
 									<Jack />
 								</div>
-								<div className="mt-2 flex items-baseline justify-between">
-									<span className="text-sm font-bold">{g.label}</span>
-									<span className="font-mono text-xs text-muted-foreground">
-										{String(g.skills.length).padStart(2, "0")}
-									</span>
+								<div className="mt-4 flex items-baseline justify-between">
+									<span className="font-display text-2xl tracking-[-0.045em]">{g.label}</span>
+									<span className="label">{String(g.skills.length).padStart(2, "0")}</span>
 								</div>
-								<div className="mt-3 flex gap-[2px]" aria-hidden="true">
+								<div className="mt-4 flex gap-[3px]" aria-hidden="true">
 									{Array.from({ length: most }, (_, k) => k).map((k) => (
 										<span
 											key={k}
 											className={
 												k < g.skills.length
-													? "h-1.5 flex-1 bg-foreground/50 transition-colors duration-300 group-hover:bg-foreground"
-													: "h-1.5 flex-1 bg-muted"
+													? "h-2 flex-1 bg-foreground/45 transition-colors duration-300 group-hover:bg-foreground"
+													: "h-2 flex-1 bg-tone"
 											}
 											style={{ transitionDelay: `${k * 30}ms` }}
 										/>
@@ -208,22 +214,22 @@ export default function Home() {
 			</section>
 
 			{/* ── Explore: every page, by figure ───────────────────── */}
-			<section data-reveal className="py-16">
-				<Head n="04" label="Explore" title="Seven figures" />
-				<ul className="plate mx-auto mt-9 max-w-5xl divide-y divide-border border border-border">
+			<section className="py-[clamp(3rem,7vw,6rem)]">
+				<Head n="04" label="Explore" title="Seven *figures.*" />
+				<ul data-reveal className="mt-[clamp(1.75rem,4vw,2.75rem)] border-t border-border">
 					{EXPLORE.map((e) => (
 						<li key={e.href}>
 							<Link
 								href={e.href}
-								className="group flex items-center gap-4 p-5 transition-colors hover:bg-muted"
+								className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[clamp(1rem,3vw,2.5rem)] border-b border-border py-[clamp(1.1rem,2.6vw,1.75rem)] sm:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)_auto]"
 							>
-								<span className="section-num w-14 shrink-0">{e.fig}</span>
-								<span className="font-display text-xl sm:text-2xl">{e.label}</span>
-								<span className="ml-auto hidden text-right text-xs text-muted-foreground sm:block">
-									{e.blurb}
+								<span className="label hidden sm:block">{e.fig}</span>
+								<span className="font-display text-[clamp(1.6rem,3.4vw,2.75rem)] leading-none tracking-[-0.06em] transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5">
+									{e.label}
 								</span>
-								<span className="font-mono text-sm transition-transform duration-300 group-hover:translate-x-1">
-									→
+								<span className="hidden text-sm text-muted-foreground sm:block">{e.blurb}</span>
+								<span className="circle follow">
+									<Arrow />
 								</span>
 							</Link>
 						</li>
