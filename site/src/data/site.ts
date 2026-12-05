@@ -3,6 +3,7 @@ export const SITE = {
 	tagline:
 		"Personal agent skills, instructions, and MCP setup for coding agents — Claude Code, VS Code agents, Codex.",
 	sub: "Where the tools are kept, and kept sharp.",
+	url: "https://www.workbench.tejastn10.com",
 	repo: "https://github.com/tejastn10/workbench",
 	author: "Tejas Nikhar",
 	authorUrl: "https://github.com/tejastn10",
