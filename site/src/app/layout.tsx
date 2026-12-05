@@ -28,12 +28,26 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+	metadataBase: new URL(SITE.url),
 	title: {
 		default: `${SITE.name} — agent skills, instructions & MCP setup`,
 		template: `%s · ${SITE.name}`,
 	},
 	description: SITE.tagline,
-	openGraph: { title: SITE.name, description: SITE.tagline, type: "website" },
+	openGraph: {
+		title: SITE.name,
+		description: SITE.tagline,
+		type: "website",
+		siteName: SITE.name,
+		locale: "en_US",
+		images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE.name }],
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: SITE.name,
+		description: SITE.tagline,
+		images: ["/og.png"],
+	},
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
