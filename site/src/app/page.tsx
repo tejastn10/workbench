@@ -12,7 +12,7 @@ const EXPLORE = [
 	{
 		href: "/workflows",
 		fig: "Fig 3",
-		label: "Compose",
+		label: "Composition",
 		blurb: "Use several skills together — orchestration, workflows, how to trigger a bundle.",
 	},
 	{
