@@ -9,6 +9,9 @@ import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { NAV, SITE } from "@/data/site";
 
+// The Install pill is hidden on phones, so the menu carries it
+const MENU = [{ href: "/", label: "Home" }, ...NAV, { href: "/install", label: "Install" }];
+
 const isActive = (pathname: string, href: string) =>
 	pathname === href || pathname.startsWith(`${href}/`);
 
@@ -136,7 +139,7 @@ export function Nav() {
 					<div className="rounded-card border border-border bg-background p-5 shadow-[0_22px_50px_rgb(0_0_0/0.14)]">
 						<p className="label mb-2">Find your way</p>
 						<ul>
-							{[{ href: "/", label: "Home" }, ...NAV].map((item, i) => (
+							{MENU.map((item, i) => (
 								<li
 									key={item.href}
 									className={`transition-[opacity,transform] duration-500 ease-out-expo ${

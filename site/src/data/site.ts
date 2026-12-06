@@ -15,7 +15,6 @@ export const NAV = [
 	{ href: "/templates", label: "Templates" },
 	{ href: "/mcp", label: "MCP" },
 	{ href: "/conventions", label: "Conventions" },
-	{ href: "/install", label: "Install" },
 ];
 
 // The home-page figure (the patch bay), read part by part. Part → what it is in the workbench.
