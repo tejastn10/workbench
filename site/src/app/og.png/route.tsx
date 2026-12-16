@@ -15,7 +15,7 @@ const ROWS = 8;
 const PAPER = "#f2eee7";
 const INK = "#22221f";
 const CARD = "#e5e0d6";
-const MUTE = "#77746e";
+const MUTE = "#5f5d58";
 
 const FONTS = join(process.cwd(), "node_modules/geist/dist/fonts");
 

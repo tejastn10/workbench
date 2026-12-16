@@ -64,7 +64,7 @@
 		--secondary: 40 25% 88%;
 		--secondary-foreground: 60 5% 13%;
 		--muted: 40 25% 88%;
-		--muted-foreground: 40 4% 45%;
+		--muted-foreground: 40 4% 36%;
 		--accent: 39 20% 83%;
 		--accent-foreground: 60 5% 13%;
 		--destructive: 4 62% 46%;
@@ -118,7 +118,7 @@
 		--card: 40 25% 88%;
 		--tone: 39 20% 83%;
 		--muted: 40 25% 88%;
-		--muted-foreground: 40 4% 41%;
+		--muted-foreground: 40 4% 36%;
 		--border: 40 14% 78%;
 		--ring: 60 5% 13%;
 	}
