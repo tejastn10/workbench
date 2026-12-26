@@ -49,7 +49,7 @@ npm run build      # static export → site/out
 1. Vercel → **Add New → Project** → import `tejastn10/workbench`.
 2. **Root Directory**: `site`. Keep **"Include files outside the root directory"** on —
    the build reads `../skills` and `../docs` for the skill list and the figures.
-3. Framework Next.js, build `npm run build` (detected), Node 24 (matches `.nvmrc` and `engines`).
+3. Framework Next.js, build `npm run build` (detected), Node 26 (matches `.nvmrc` and `engines`).
 4. **Settings → Domains** → add `www.workbench.tejastn10.com` as the primary, with
    `workbench.tejastn10.com` redirecting to it. tejastn10.com's DNS is on Vercel, so
    records and certificates are automatic.
