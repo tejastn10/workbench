@@ -374,6 +374,15 @@ pre x-s {
 		letter-spacing: 0;
 	}
 
+	/* The pixel full stop after a display word */
+	.pxd {
+		display: inline-block;
+		width: 0.14em;
+		height: 0.14em;
+		margin-left: 0.04em;
+		background: currentColor;
+	}
+
 	.lead {
 		font-family: var(--font-display);
 		font-weight: 500;
