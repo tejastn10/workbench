@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AskAi } from "@/components/ask-ai";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader } from "@/components/page-header";
 import { Routes } from "@/components/plates/routes";
@@ -65,6 +66,11 @@ export default function InstallPage() {
 				<div className="mt-5">
 					<CodeBlock code={INSTALL_FULL} />
 				</div>
+			</section>
+
+			<section data-reveal className="column border-b border-border py-12">
+				<span className="section-label marked">Ask an AI which one fits</span>
+				<AskAi className="mt-3" />
 			</section>
 
 			<section data-reveal className="column border-b border-border py-12">
