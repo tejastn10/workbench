@@ -1037,3 +1037,86 @@ pre x-s {
 		opacity: 0;
 	}
 }
+
+/* ─── The question for an assistant (components/ask-ai.tsx), shared with rivetron.dev ─── */
+@layer components {
+	/* The plus is two bars, and one of them turns away. What opens sits in one plain element after
+	   the summary: its row grows from nothing, which every browser can animate. */
+	.fold > summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		list-style: none;
+		cursor: pointer;
+	}
+	.fold > summary::-webkit-details-marker {
+		display: none;
+	}
+	.fold > summary::after {
+		content: "";
+		flex: none;
+		width: 0.9rem;
+		height: 0.9rem;
+		background:
+			linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+			linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+		transition:
+			background-size 0.4s var(--ease-out-expo),
+			rotate 0.5s var(--ease-out-expo);
+	}
+	.fold[open] > summary::after {
+		rotate: 180deg;
+		background-size:
+			100% 2px,
+			2px 0;
+	}
+	.fold::details-content {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition:
+			grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+			opacity 0.25s,
+			content-visibility 0.32s allow-discrete;
+	}
+	.fold[open]::details-content {
+		grid-template-rows: 1fr;
+		opacity: 1;
+		transition:
+			grid-template-rows 0.48s cubic-bezier(0.4, 0, 0.2, 1),
+			opacity 0.3s;
+	}
+	.fold > :not(summary) {
+		min-height: 0;
+		overflow: hidden;
+	}
+	.letter {
+		max-height: 21rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		mask-image: linear-gradient(to top, transparent, #000 2.5rem);
+	}
+	/* Its parts settle one after the other */
+	.fold[open] .letter > * {
+		animation: letter-in 0.55s var(--ease-out-expo) backwards;
+		animation-delay: calc(var(--i, 0) * 70ms);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.fold > summary::after,
+		.fold::details-content,
+		.fold[open]::details-content {
+			transition: none;
+		}
+		.fold[open] .letter > * {
+			animation: none;
+		}
+	}
+}
+
+@keyframes letter-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
