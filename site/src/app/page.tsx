@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Arrow } from "@/components/arrow";
+import { AskAi } from "@/components/ask-ai";
 import { CodeBlock } from "@/components/code-block";
 import { Headline } from "@/components/headline";
 import { Jack } from "@/components/jack";
@@ -120,6 +121,10 @@ export default function Home() {
 				</div>
 				<div className="mx-auto mt-10 max-w-xl pb-8">
 					<CodeBlock code={INSTALL_SHORT} />
+					<h2 className="mt-10 font-display text-xl tracking-[-0.03em]">
+						Ask an AI before you install
+					</h2>
+					<AskAi className="mt-2" />
 				</div>
 			</section>
 
